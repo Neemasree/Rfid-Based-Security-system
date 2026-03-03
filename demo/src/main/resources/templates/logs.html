@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Access Logs</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <div class="container">
+        <h1>Access Logs</h1>
+        <form th:action="@{/admin/logs}" method="get" class="search-form">
+            <input type="text" name="query" placeholder="Search by Card UID or Username..." th:value="${query}">
+            <button type="submit">Search</button>
+        </form>
+        <table class="styled-table">
+            <thead>
+                <tr>
+                    <th>Card UID</th>
+                    <th>User</th>
+                    <th>Access Time</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="log : ${logs}">
+                    <td th:text="${log.uid}"></td>
+                    <td th:text="${log.user?.username ?: 'Unknown'}"></td>
+                    <td th:text="${#temporals.format(log.accessTime, 'yyyy-MM-dd HH:mm:ss')}"></td>
+                    <td>
+                        <span th:text="${log.accessGranted ? 'Granted' : 'Denied'}"
+                              th:class="${log.accessGranted ? 'status-active' : 'status-inactive'}"></span>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <a th:href="@{/home}" class="back-link">Back to Home</a>
+    </div>
+</body>
+</html>

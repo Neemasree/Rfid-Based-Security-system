@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title>Home</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <div class="container">
+        <h1>RFID Access Control System</h1>
+
+        <!-- Content for authenticated (logged-in) users -->
+        <div sec:authorize="isAuthenticated()">
+            <p>Welcome, <span sec:authentication="name">User</span>!</p>
+            <p>Your Roles: <span sec:authentication="principal.authorities">Roles</span></p>
+            
+            <nav>
+                <ul>
+                    <!-- Link for all logged-in users -->
+                    <li><a th:href="@{/profile}">My Profile</a></li>
+
+                    <!-- Visible only to logged-in admins -->
+                    <li sec:authorize="hasRole('ROLE_ADMIN')"><a th:href="@{/check-access}">Check Card Access</a></li>
+                    <li sec:authorize="hasRole('ROLE_ADMIN')"><a th:href="@{/admin/users}">Manage Users</a></li>
+                    <li sec:authorize="hasRole('ROLE_ADMIN')"><a th:href="@{/admin/logs}">View Access Logs</a></li>
+                    
+                    <!-- Logout button -->
+                    <li>
+                        <form th:action="@{/logout}" method="post" style="display:inline;">
+                            <button type="submit" class="button-link">Logout</button>
+                        </form>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+
+        <!-- Content for non-authenticated users -->
+        <div sec:authorize="!isAuthenticated()">
+            <p>Please log in to manage the system.</p>
+            <a th:href="@{/login}" class="button">Login</a>
+            <a th:href="@{/register}" class="button">Register</a>
+        </div>
+    </div>
+</body>
+</html>

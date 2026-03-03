@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Welcome to RFID Security System</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: #f4f4f9;
+            color: #333;
+            text-align: center;
+        }
+        .container {
+            max-width: 800px;
+            margin: 60px auto;
+            padding: 40px;
+            background-color: #fff;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #0056b3;
+            font-size: 2.5em;
+        }
+        p {
+            font-size: 1.2em;
+            margin-bottom: 30px;
+        }
+        .actions a {
+            display: inline-block;
+            text-decoration: none;
+            padding: 15px 30px;
+            margin: 0 10px;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: all 0.3s;
+            color: white;
+        }
+        .login-btn {
+            background-color: #007bff;
+        }
+        .login-btn:hover {
+            background-color: #0056b3;
+        }
+        .register-btn {
+            background-color: #28a745;
+        }
+        .register-btn:hover {
+            background-color: #218838;
+        }
+        .message {
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+            color: #fff;
+        }
+        .success {
+            background-color: #28a745;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Display message on successful logout -->
+        <div th:if="${param.logout}" class="message success">
+            You have been logged out successfully.
+        </div>
+
+        <h1>Welcome to RFID Based Security System</h1>
+        <p>Your security is our priority. Please log in to manage your RFID access or register a new account.</p>
+        <div class="actions">
+            <a th:href="@{/login}" class="login-btn">Login</a>
+            <a th:href="@{/register}" class="register-btn">Register</a>
+        </div>
+    </div>
+</body>
+</html>

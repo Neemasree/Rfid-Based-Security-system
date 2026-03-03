@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Login</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <div class="container">
+        <h1>Login</h1>
+        <p>Please enter your credentials to log in.</p>
+
+        <!-- Display error message if login fails -->
+        <div th:if="${param.error}" class="access-denied">
+            Invalid username or password.
+        </div>
+
+        <!-- Display message on successful logout -->
+        <div th:if="${param.logout}" class="access-granted">
+            You have been logged out.
+        </div>
+
+        <!-- Display message on successful registration -->
+        <div th:if="${param.registration_success}" class="access-granted">
+            Registration successful! Please log in.
+        </div>
+
+        <form th:action="@{/login}" method="post">
+            <div class="form-group">
+                <label for="username">Username:</label>
+                <input type="text" id="username" name="username" required autofocus>
+            </div>
+            <div class="form-group">
+                <label for="password">Password:</label>
+                <input type="password" id="password" name="password" required>
+            </div>
+            <button type="submit">Log In</button>
+        </form>
+        <a th:href="@{/register}" class="back-link" style="text-align: center; display: block;">Don't have an account? Register here.</a>
+    </div>
+</body>
+</html>

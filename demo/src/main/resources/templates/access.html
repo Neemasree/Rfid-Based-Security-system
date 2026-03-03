@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Check Card Access</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <style>
+        .access-granted { color: green; }
+        .access-denied { color: red; }
+    </style>
+</head>
+<body>
+<div th:replace="~{home :: navbar}"></div>
+
+<div class="container mt-4">
+    <h1>Manually Check RFID Card</h1>
+    <form th:action="@{/admin/check-access}" method="post">
+        <div class="form-group">
+            <label for="uid">Enter Card UID:</label>
+            <input type="text" id="uid" name="uid" class="form-control" required autofocus th:value="${lastUid}">
+        </div>
+        <button type="submit" class="btn btn-primary">Check Access</button>
+    </form>
+
+    <div th:if="${accessResult}" class="mt-4">
+        <h3 th:if="${accessResult == 'granted'}" class="access-granted">Access Granted</h3>
+        <h3 th:if="${accessResult == 'denied'}" class="access-denied">Access Denied</h3>
+    </div>
+
+    <div th:if="${user}" class="card mt-4">
+        <div class="card-header">
+            User Profile
+        </div>
+        <div class="card-body">
+            <p><strong>Name:</strong> <span th:text="${user.name}"></span></p>
+            <p><strong>Username:</strong> <span th:text="${user.username}"></span></p>
+            <p><strong>Age:</strong> <span th:text="${user.age}"></span></p>
+            <p><strong>Blood Group:</strong> <span th:text="${user.bloodGroup}"></span></p>
+            <p><strong>School/College:</strong> <span th:text="${user.school}"></span></p>
+            <p><strong>Phone Number:</strong> <span th:text="${user.phoneNumber}"></span></p>
+            <p><strong>Date of Birth:</strong> <span th:text="${user.dob}"></span></p>
+            <p><strong>Roll No:</strong> <span th:text="${user.rollNo}"></span></p>
+            <p><strong>Parent's Name:</strong> <span th:text="${user.parentsName}"></span></p>
+            <p><strong>Parent's Number:</strong> <span th:text="${user.parentNumber}"></span></p>
+            <p><strong>Address:</strong> <span th:text="${user.address}"></span></p>
+            <p><strong>Batch:</strong> <span th:text="${user.batch}"></span></p>
+        </div>
+    </div>
+
+    <a th:href="@{/home}" class="btn btn-secondary mt-3">Back to Home</a>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.4/dist/umd/popper.min.js"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</body>
+</html>

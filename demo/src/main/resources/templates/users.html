@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Manage Users</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <div class="container">
+        <h1>Registered Users</h1>
+        <div th:if="${successMessage}" class="access-granted" th:text="${successMessage}"></div>
+        <div th:if="${errorMessage}" class="access-denied" th:text="${errorMessage}"></div>
+        <a th:href="@{/admin/add-card}" class="button">Assign New Card</a>
+        <table class="styled-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Username</th>
+                    <th>Department</th>
+                    <th>Roles</th>
+                    <th>Card UID</th>
+                    <th>Card Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="user : ${users}">
+                    <td th:text="${user.name}"></td>
+                    <td th:text="${user.username}"></td>
+                    <td th:text="${user.department}"></td>
+                    <td th:text="${user.roles}"></td>
+                    <td th:text="${user.card?.uid ?: 'N/A'}"></td>
+                    <td>
+                        <span th:if="${user.card != null}"
+                              th:text="${user.card.active ? 'Active' : 'Inactive'}"
+                              th:class="${user.card.active ? 'status-active' : 'status-inactive'}"></span>
+                        <span th:if="${user.card == null}">N/A</span>
+                    </td>
+                    <td>
+                        <a th:href="@{/admin/users/edit/{id}(id=${user.id})}" class="button-small">Edit</a>
+                        <form th:action="@{/admin/users/delete/{id}(id=${user.id})}" method="post" style="display:inline;">
+                            <button type="submit" class="button-small danger" onclick="return confirm('Are you sure?')">Delete</button>
+                        </form>
+                        <form th:if="${user.card != null}" th:action="@{/admin/users/card/toggle/{userId}(userId=${user.id})}" method="post" style="display:inline;">
+                            <button type="submit" class="button-small" th:text="${user.card.active ? 'Deactivate' : 'Activate'}"></button>
+                        </form>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <a th:href="@{/home}" class="back-link">Back to Home</a>
+    </div>
+</body>
+</html>
